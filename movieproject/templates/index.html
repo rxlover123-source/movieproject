@@ -1,0 +1,18 @@
+    {% extends "base.html" %}
+    
+   {% block body %}
+    <style>
+        .card { display:inline-block}
+    </style>  
+    
+    {% for i in movie_list %}
+    <div class="card" style="width: 18rem;">
+  <img src="{{i.img.url}}"class="card-img-top" alt="...">
+  <div class="card-body">
+ <a href="{% url 'movieapp:detail' i.id %}"><h5>{{i.name}}</h5></a>  </div>
+</div>
+    
+    
+    {% endfor %}
+
+    {% endblock %}
